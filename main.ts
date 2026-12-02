@@ -56,7 +56,10 @@ await runBars({
 
     for (const fill of batch.fills) {
       if (fill.status !== 'filled') {
-        if (fill.client_id.startsWith('b')) breakoutBuyPending = false;
+        if (fill.client_id.startsWith('b') && fill.side === 'buy') {
+          breakoutBuyPending = false;
+          nextBreakoutBar = Math.max(nextBreakoutBar, bar + 10);
+        }
         continue;
       }
       filledTrades += 1;
